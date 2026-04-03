@@ -8,7 +8,7 @@ module.exports = {
         } else {
             token = req.headers.authorization;
             if (!token || !token.startsWith("Bearer")) {
-                res.status(403).send("ban chua dang nhap");
+                return res.status(403).send("ban chua dang nhap");
             }
             token = token.split(" ")[1];
         }

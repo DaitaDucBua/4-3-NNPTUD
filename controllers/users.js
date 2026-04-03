@@ -20,19 +20,19 @@ module.exports = {
         return await userModel.findOne({
             username: username,
             isDeleted: false
-        })
+        }).populate('role')
     }, 
     FindByEmail: async function (email) {
         return await userModel.findOne({
             email: email,
             isDeleted: false
-        })
+        }).populate('role')
     },
     FindByToken: async function (token) {
         return await userModel.findOne({
             resetPasswordToken: token,
             isDeleted: false
-        })
+        }).populate('role')
     },
     FailLogin: async function (user) {
         user.loginCount++;

@@ -26,6 +26,10 @@ let filterExcel = function (req, file, cb) {
         cb(new Error("file dinh dang khong dung"))
     }
 }
+let filterFile = function (req, file, cb) {
+    // Accept all file types for messages
+    cb(null, true)
+}
 module.exports = {
     uploadImage: multer({
         storage: storageSetting,
@@ -36,5 +40,10 @@ module.exports = {
         storage: storageSetting,
         limits: 5 * 1024 * 1024,
         fileFilter: filterExcel
+    }),
+    uploadFile: multer({
+        storage: storageSetting,
+        limits: 10 * 1024 * 1024,
+        fileFilter: filterFile
     })
 }
